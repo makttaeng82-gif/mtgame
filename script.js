@@ -148,13 +148,19 @@ const timerState = {
 
 const idiomState = {
   deck: [],
+  roundDecks: [[], []],
   current: null,
+  currentRound: 1,
   shownCount: 0,
   passCount: 0,
   skipCount: 0,
   history: [],
+  roundHistories: [[], []],
+  roundScores: [null, null],
+  endedRound: 0,
   running: false,
   ended: false,
+  matchEnded: false,
   startedAt: 0,
   durationMs: 180000,
   animationFrame: null,
@@ -1119,17 +1125,28 @@ function renderTimer() {
 
 function resetIdiomDeck() {
   stopIdiomLoop();
-  idiomState.deck = shuffle(IDIOMS);
+  prepareIdiomMatch();
+  renderIdiom();
+  setMessage(idiomResultBoxEl, "새 대결", "1라운드와 2라운드 문제를 50개씩 나눴어요.");
+}
+
+function prepareIdiomMatch() {
+  const shuffled = shuffle(IDIOMS);
+  idiomState.roundDecks = [shuffled.slice(0, 50), shuffled.slice(50, 100)];
+  idiomState.deck = [];
   idiomState.current = null;
+  idiomState.currentRound = 1;
   idiomState.shownCount = 0;
   idiomState.passCount = 0;
   idiomState.skipCount = 0;
   idiomState.history = [];
+  idiomState.roundHistories = [[], []];
+  idiomState.roundScores = [null, null];
+  idiomState.endedRound = 0;
   idiomState.running = false;
   idiomState.ended = false;
+  idiomState.matchEnded = false;
   idiomState.startedAt = 0;
-  renderIdiom();
-  setMessage(idiomResultBoxEl, "새로 섞기", "3분 라운드를 새로 준비했어요.");
 }
 
 function nextIdiom() {
@@ -1143,7 +1160,9 @@ function nextIdiom() {
 
 function startIdiomRound() {
   stopIdiomLoop();
-  idiomState.deck = shuffle(IDIOMS);
+  if (idiomState.matchEnded) prepareIdiomMatch();
+  if (idiomState.roundDecks[0].length === 0 && idiomState.roundDecks[1].length === 0) prepareIdiomMatch();
+  idiomState.deck = [...idiomState.roundDecks[idiomState.currentRound - 1]];
   idiomState.current = null;
   idiomState.shownCount = 0;
   idiomState.passCount = 0;
@@ -1154,12 +1173,13 @@ function startIdiomRound() {
   idiomState.startedAt = performance.now();
   drawNextIdiom();
   tickIdiomTimer();
-  setMessage(idiomResultBoxEl, "3분 진행 중", "뜻은 끝난 뒤에 공개됩니다.");
+  setMessage(idiomResultBoxEl, `${idiomState.currentRound}라운드 진행 중`, "뜻은 끝난 뒤에 공개됩니다.");
 }
 
 function drawNextIdiom() {
   if (idiomState.deck.length === 0) {
-    idiomState.deck = shuffle(IDIOMS);
+    finishIdiomRound();
+    return;
   }
 
   idiomState.current = idiomState.deck.pop();
@@ -1172,6 +1192,7 @@ function passIdiom() {
 
   idiomState.passCount += 1;
   idiomState.history.push({ ...idiomState.current, result: "통과" });
+  idiomState.current = null;
   drawNextIdiom();
 }
 
@@ -1180,6 +1201,7 @@ function skipIdiom() {
 
   idiomState.skipCount += 1;
   idiomState.history.push({ ...idiomState.current, result: "스킵" });
+  idiomState.current = null;
   drawNextIdiom();
 }
 
@@ -1196,7 +1218,7 @@ function tickIdiomTimer() {
   const remainingSeconds = Math.ceil(remainingMs / 1000);
   const minutes = Math.floor(remainingSeconds / 60);
   const seconds = String(remainingSeconds % 60).padStart(2, "0");
-  idiomCountEl.textContent = `${minutes}:${seconds} · 통과 ${idiomState.passCount} · 스킵 ${idiomState.skipCount}`;
+  idiomCountEl.textContent = `${idiomState.currentRound}라운드 · ${minutes}:${seconds} · 통과 ${idiomState.passCount} · 스킵 ${idiomState.skipCount}`;
 
   if (remainingMs <= 0) {
     finishIdiomRound();
@@ -1213,12 +1235,43 @@ function finishIdiomRound() {
     idiomState.history.push({ ...idiomState.current, result: "미답" });
   }
 
+  const roundIndex = idiomState.currentRound - 1;
+  idiomState.roundHistories[roundIndex] = [...idiomState.history];
+  idiomState.roundScores[roundIndex] = idiomState.passCount;
+  idiomState.endedRound = idiomState.currentRound;
   idiomState.current = null;
   idiomState.running = false;
   idiomState.ended = true;
+
+  if (idiomState.currentRound === 2) {
+    idiomState.matchEnded = true;
+  }
+
   renderIdiom();
-  setMessage(idiomResultBoxEl, "라운드 종료", `3분 동안 ${idiomState.passCount}개 통과했어요.`);
-  triggerFanfare(`${idiomState.passCount}개 통과!!`);
+  if (idiomState.matchEnded) {
+    setMessage(idiomResultBoxEl, "최종 결과", getIdiomMatchResultText());
+    triggerFanfare(getIdiomWinnerPopupText());
+    return;
+  }
+
+  setMessage(idiomResultBoxEl, "1라운드 종료", `1라운드 ${idiomState.passCount}개 통과. 다음은 2라운드입니다.`);
+  triggerFanfare(`1라운드 ${idiomState.passCount}개!!`);
+}
+
+function getIdiomMatchResultText() {
+  const first = idiomState.roundScores[0] ?? 0;
+  const second = idiomState.roundScores[1] ?? 0;
+  if (first === second) return `무승부! 1라운드 ${first}개, 2라운드 ${second}개`;
+  return first > second
+    ? `1라운드 승리! ${first}개 vs ${second}개`
+    : `2라운드 승리! ${second}개 vs ${first}개`;
+}
+
+function getIdiomWinnerPopupText() {
+  const first = idiomState.roundScores[0] ?? 0;
+  const second = idiomState.roundScores[1] ?? 0;
+  if (first === second) return "무승부!!";
+  return first > second ? "1라운드 승리!!" : "2라운드 승리!!";
 }
 
 function renderIdiom() {
@@ -1227,24 +1280,26 @@ function renderIdiom() {
   idiomMeaningListEl.classList.add("hidden");
 
   if (idiomState.ended) {
-    nextButton.textContent = "다시 3분 시작";
-    idiomCountEl.textContent = `종료 · 통과 ${idiomState.passCount} · 스킵 ${idiomState.skipCount}`;
-    idiomWordEl.textContent = `${idiomState.passCount}개`;
+    nextButton.textContent = idiomState.matchEnded ? "새 대결 시작" : "2라운드 시작";
+    idiomCountEl.textContent = `${idiomState.endedRound}라운드 종료 · 통과 ${idiomState.passCount} · 스킵 ${idiomState.skipCount}`;
+    idiomWordEl.textContent = idiomState.matchEnded ? getIdiomMatchResultText() : `${idiomState.passCount}개`;
     idiomMeaningEl.textContent = "아래에서 이번 라운드 제시어의 뜻을 확인하세요.";
     renderIdiomMeanings();
+    if (!idiomState.matchEnded) idiomState.currentRound = 2;
     return;
   }
 
   if (!idiomState.current) {
-    nextButton.textContent = "3분 시작";
-    idiomCountEl.textContent = "3:00 · 대기 중";
+    nextButton.textContent = `${idiomState.currentRound}라운드 시작`;
+    idiomCountEl.textContent = `3:00 · ${idiomState.currentRound}라운드 대기 중`;
     idiomWordEl.textContent = "準備";
     idiomMeaningEl.textContent = "뜻은 3분이 끝난 뒤에만 공개됩니다.";
-    setMessage(idiomResultBoxEl, "제시어", "3분 시작을 눌러 라운드를 시작하세요.");
+    setMessage(idiomResultBoxEl, "제시어", `${idiomState.currentRound}라운드 시작을 눌러 라운드를 시작하세요.`);
     return;
   }
 
   nextButton.textContent = "다음 문제";
+  idiomCountEl.textContent = `3:00 · ${idiomState.currentRound}라운드`;
   idiomWordEl.textContent = idiomState.current.word;
   idiomMeaningEl.textContent = "뜻은 3분이 끝난 뒤에만 공개됩니다.";
 }
