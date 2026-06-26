@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>여행 미니게임</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="home-screen" id="homeView">
+      <section class="home-hero">
+        <p class="eyebrow">Travel Mini Game</p>
+        <h1>여행 미니게임</h1>
+        <p class="subtitle">여행 중 바로 꺼내서 즐길 수 있는 게임을 골라보세요.</p>
+      </section>
+
+      <section class="game-grid" aria-label="게임 목록">
+        <button class="game-card ladder-card active-game" id="openLadder" type="button">
+          <div class="card-topline">
+            <span>01</span>
+            <em>순서 공개</em>
+          </div>
+          <div class="card-visual ladder-visual" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <b></b><b></b><b></b>
+          </div>
+          <strong>사다리타기</strong>
+          <small>이름과 결과를 적고 한 명씩 경로를 따라 확인</small>
+        </button>
+        <button class="game-card wheel-card active-game" id="openWheel" type="button">
+          <div class="card-topline">
+            <span>02</span>
+            <em>즉시 추첨</em>
+          </div>
+          <div class="card-visual wheel-visual" aria-hidden="true">
+            <i></i>
+          </div>
+          <strong>원판 돌리기</strong>
+          <small>원판을 길게 돌려 오늘의 당첨자를 한 번에 뽑기</small>
+        </button>
+        <button class="game-card timer-card-home active-game" id="openTimer" type="button">
+          <div class="card-topline">
+            <span>03</span>
+            <em>감각 승부</em>
+          </div>
+          <div class="card-visual timer-visual" aria-hidden="true">
+            <strong>5.00</strong>
+            <i></i>
+          </div>
+          <strong>타이머 맞추기</strong>
+          <small>스페이스바로 목표 시간에 가장 가깝게 멈추기</small>
+        </button>
+        <button class="game-card idiom-card active-game" id="openIdiom" type="button">
+          <div class="card-topline">
+            <span>04</span>
+            <em>설명 퀴즈</em>
+          </div>
+          <div class="card-visual idiom-visual" aria-hidden="true">
+            <b>四</b><b>字</b><b>成</b><b>語</b>
+          </div>
+          <strong>사자성어</strong>
+          <small>화면을 보는 사람들이 한 명에게 뜻을 설명하기</small>
+        </button>
+      </section>
+    </main>
+
+    <main class="app hidden" id="ladderView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromLadder" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>사다리타기</h1>
+          <p class="subtitle">이름과 결과를 적고, 순서를 눌러 하나씩 확인하세요.</p>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreaseCount" type="button" aria-label="인원 줄이기">-</button>
+          <div class="count-display">
+            <span id="playerCount">6</span>
+            <small>명</small>
+          </div>
+          <button class="icon-button" id="increaseCount" type="button" aria-label="인원 늘리기">+</button>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <div class="field-title">이름</div>
+            <div class="rows" id="players"></div>
+          </div>
+          <div>
+            <div class="field-title">결과</div>
+            <div class="rows" id="results"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startGame" type="button">사다리 만들기</button>
+          <button class="ghost-button" id="revealAll" type="button">결과 바로확인</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="resultBox">
+          <span>준비 중</span>
+          <strong>사다리를 만들면 순서별로 확인할 수 있어요.</strong>
+        </div>
+
+        <div class="ladder-stage">
+          <div class="top-selectors" id="topSelectors"></div>
+          <div class="ladder-wrap">
+            <canvas id="ladderCanvas" width="900" height="560" aria-label="사다리 화면"></canvas>
+          </div>
+          <div class="bottom-results" id="bottomResults"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="wheelView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromWheel" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>원판 돌리기</h1>
+          <p class="subtitle">이름과 결과를 적고 원판을 돌려 한 번에 확인하세요.</p>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreaseWheelCount" type="button" aria-label="인원 줄이기">-</button>
+          <div class="count-display">
+            <span id="wheelPlayerCount">6</span>
+            <small>명</small>
+          </div>
+          <button class="icon-button" id="increaseWheelCount" type="button" aria-label="인원 늘리기">+</button>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <div class="field-title">이름</div>
+            <div class="rows" id="wheelPlayers"></div>
+          </div>
+          <div>
+            <div class="field-title">결과</div>
+            <div class="rows" id="wheelResults"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="spinWheel" type="button">원판 돌리기</button>
+          <button class="ghost-button" id="resetWheel" type="button">다시 준비</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="wheelResultBox">
+          <span>준비 중</span>
+          <strong>원판을 돌리면 결과가 나와요.</strong>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer"></div>
+          <canvas id="wheelCanvas" width="680" height="680" aria-label="원판 화면"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="timerView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromTimer" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>타이머 맞추기</h1>
+          <p class="subtitle">화면을 보지 않고 목표 시간에 맞춰 스페이스바를 누르세요.</p>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreaseTimerCount" type="button" aria-label="인원 줄이기">-</button>
+          <div class="count-display">
+            <span id="timerPlayerCount">2</span>
+            <small>명</small>
+          </div>
+          <button class="icon-button" id="increaseTimerCount" type="button" aria-label="인원 늘리기">+</button>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreaseTargetTime" type="button" aria-label="시간 줄이기">-</button>
+          <div class="count-display">
+            <span id="targetTime">5</span>
+            <small>초</small>
+          </div>
+          <button class="icon-button" id="increaseTargetTime" type="button" aria-label="시간 늘리기">+</button>
+        </div>
+
+        <div>
+          <div class="field-title">참가자</div>
+          <div class="rows" id="timerPlayers"></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startTimerGame" type="button">게임 시작</button>
+          <button class="ghost-button" id="resetTimerGame" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="timerResultBox">
+          <span>준비 중</span>
+          <strong>목표 시간을 정하고 게임을 시작하세요.</strong>
+        </div>
+
+        <div class="timer-stage">
+          <div class="timer-card">
+            <span id="timerTurnLabel">대기 중</span>
+            <strong id="timerDisplay">0.00</strong>
+            <small id="timerHint">진행 중 스페이스바를 누르면 기록됩니다.</small>
+          </div>
+          <div class="timer-records" id="timerRecords"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="idiomView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromIdiom" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>사자성어</h1>
+          <p class="subtitle">화면을 보는 사람들이 한 명에게 뜻을 설명하고, 정답을 말하면 통과하세요.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>한 명은 화면을 보지 않고, 나머지는 제시어의 뜻과 상황을 설명합니다.</span>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="nextIdiom" type="button">3분 시작</button>
+          <button class="ghost-button" id="shuffleIdiom" type="button">새로 섞기</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="idiomResultBox">
+          <span>제시어</span>
+          <strong>다음 문제를 눌러 시작하세요.</strong>
+        </div>
+
+        <div class="idiom-stage">
+          <div class="idiom-card-large">
+            <span id="idiomCount">0번째 문제</span>
+            <strong id="idiomWord">準備</strong>
+            <small id="idiomMeaning">뜻은 3분이 끝난 뒤에만 공개됩니다.</small>
+          </div>
+          <div class="idiom-actions">
+            <button class="primary-button" id="passIdiom" type="button">통과</button>
+            <button class="ghost-button" id="skipIdiom" type="button">스킵</button>
+          </div>
+          <div class="idiom-meaning-list hidden" id="idiomMeaningList"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
