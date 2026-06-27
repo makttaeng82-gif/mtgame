@@ -17,6 +17,13 @@ function initReactionGame() {
     document.querySelector("#timerView"),
     document.querySelector("#idiomView"),
     document.querySelector("#reactionView"),
+    document.querySelector("#keyboardView"),
+    document.querySelector("#gaugeView"),
+    document.querySelector("#blackjackView"),
+    document.querySelector("#racingView"),
+    document.querySelector("#diceView"),
+    document.querySelector("#rouletteView"),
+    document.querySelector("#pigView"),
   ];
   reactionEls.reactionView = document.querySelector("#reactionView");
   reactionEls.open = document.querySelector("#openReaction");

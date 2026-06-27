@@ -1,0 +1,182 @@
+.blackjack-card {
+  --card-tint: linear-gradient(135deg, rgba(31, 41, 51, 0.12), transparent 58%);
+}
+
+.blackjack-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.blackjack-visual b {
+  width: 42px;
+  height: 62px;
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 1000;
+  box-shadow: 0 10px 18px rgba(57, 45, 32, 0.1);
+}
+
+.blackjack-visual b:nth-child(2) {
+  color: #bd3f2c;
+  transform: translateY(-8px);
+}
+
+.blackjack-rule-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.blackjack-rule-list div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.blackjack-rule-list span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.blackjack-stage {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at center, rgba(80, 168, 138, 0.14), transparent 34%),
+    linear-gradient(135deg, rgba(31, 41, 51, 0.05), transparent 42%),
+    #fffdf8;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  overflow: hidden;
+}
+
+.blackjack-turn {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.blackjack-turn span,
+.blackjack-turn small {
+  color: rgba(255, 250, 240, 0.78);
+  font-weight: 900;
+}
+
+.blackjack-turn strong {
+  font-size: clamp(1.8rem, 6vw, 3.8rem);
+  line-height: 1;
+}
+
+.blackjack-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.blackjack-hand {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  min-height: 180px;
+}
+
+.blackjack-hand:first-child {
+  grid-column: 1 / -1;
+  min-height: 150px;
+}
+
+.blackjack-hand.active {
+  border-color: rgba(80, 168, 138, 0.85);
+  box-shadow: inset 0 0 0 2px rgba(80, 168, 138, 0.2);
+}
+
+.blackjack-hand header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.blackjack-hand header span {
+  color: var(--muted);
+  font-weight: 1000;
+}
+
+.blackjack-hand header strong {
+  font-size: 1.6rem;
+}
+
+.blackjack-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 8px;
+}
+
+.blackjack-cards .blackjack-card {
+  width: 58px;
+  height: 82px;
+  border: 1px solid rgba(31, 41, 51, 0.14);
+  border-radius: 8px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 1000;
+  box-shadow: 0 8px 18px rgba(57, 45, 32, 0.1);
+}
+
+.blackjack-cards .blackjack-card.red {
+  color: #bd3f2c;
+}
+
+.blackjack-cards .blackjack-card.hidden-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 45%),
+    repeating-linear-gradient(45deg, #1f2933 0 8px, #334155 8px 16px);
+  color: var(--paper);
+}
+
+.blackjack-cards .blackjack-card.empty {
+  background: #f0eadf;
+  color: #8a7d6d;
+  box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  .blackjack-rule-list,
+  .blackjack-table {
+    grid-template-columns: 1fr;
+  }
+
+  .blackjack-hand:first-child {
+    grid-column: auto;
+  }
+}

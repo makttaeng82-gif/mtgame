@@ -6,6 +6,13 @@
     <title>여행 미니게임</title>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./reaction.css" />
+    <link rel="stylesheet" href="./keyboard.css" />
+    <link rel="stylesheet" href="./gauge.css" />
+    <link rel="stylesheet" href="./blackjack.css" />
+    <link rel="stylesheet" href="./racing.css" />
+    <link rel="stylesheet" href="./dice.css" />
+    <link rel="stylesheet" href="./roulette.css" />
+    <link rel="stylesheet" href="./pig.css" />
   </head>
   <body>
     <main class="home-screen" id="homeView">
@@ -74,7 +81,96 @@
           <strong>반응속도 테스트</strong>
           <small>초록색으로 바뀌는 순간 스페이스바를 누르기</small>
         </button>
+        <button class="game-card keyboard-card active-game" id="openKeyboard" type="button">
+          <div class="card-topline">
+            <span>06</span>
+            <em>팀 대결</em>
+          </div>
+          <div class="card-visual keyboard-visual" aria-hidden="true">
+            <b>A</b><b>S</b><b>D</b>
+            <b>J</b><b>K</b><b>L</b>
+          </div>
+          <strong>키보드 쟁탈전</strong>
+          <small>A/S/D 팀과 J/K/L 팀이 1분 동안 키를 먼저 누르기</small>
+        </button>
+        <button class="game-card gauge-card active-game" id="openGauge" type="button">
+          <div class="card-topline">
+            <span>07</span>
+            <em>심리 선택</em>
+          </div>
+          <div class="card-visual gauge-visual" aria-hidden="true">
+            <span></span>
+            <b>+1</b><b>+3</b><b>?</b>
+          </div>
+          <strong>선택 누적 심리전</strong>
+          <small>두 팀이 번갈아 숫자를 더해 정확히 100을 만드는 눈치 싸움</small>
+        </button>
+        <button class="game-card blackjack-card active-game" id="openBlackjack" type="button">
+          <div class="card-topline">
+            <span>08</span>
+            <em>카드 승부</em>
+          </div>
+          <div class="card-visual blackjack-visual" aria-hidden="true">
+            <b>A</b><b>K</b><b>7</b>
+          </div>
+          <strong>블랙잭</strong>
+          <small>1팀과 2팀이 딜러를 상대로 21에 가장 가깝게 맞추기</small>
+        </button>
+        <button class="game-card racing-card active-game" id="openRacing" type="button">
+          <div class="card-topline">
+            <span>09</span>
+            <em>고속도로</em>
+          </div>
+          <div class="card-visual racing-visual" aria-hidden="true">
+            <i></i>
+            <b>령</b><b>쟁</b>
+          </div>
+          <strong>고속도로 레이싱</strong>
+          <small>소변게이지를 관리하며 200km 목적지까지 먼저 도착하기</small>
+        </button>
+        <button class="game-card dice-card active-game" id="openDice" type="button">
+          <div class="card-topline">
+            <span>10</span>
+            <em>도박 레이스</em>
+          </div>
+          <div class="card-visual dice-visual" aria-hidden="true">
+            <b>⚂</b><b>⚄</b>
+            <i></i>
+          </div>
+          <strong>주사위 도박 레이스</strong>
+          <small>안전, 위험, 올인, 방어를 고르며 50칸 목적지까지 승부</small>
+        </button>
+        <button class="game-card roulette-card active-game" id="openRoulette" type="button">
+          <div class="card-topline">
+            <span>11</span>
+            <em>협상 룰렛</em>
+          </div>
+          <div class="card-visual roulette-visual" aria-hidden="true">
+            <i></i>
+            <b></b>
+          </div>
+          <strong>룰렛 협상전</strong>
+          <small>룰렛 판을 조작하고 상대에게 넘기며 20점을 먼저 달성하기</small>
+        </button>
+        <button class="game-card pig-card active-game" id="openPig" type="button">
+          <div class="card-topline">
+            <span>12</span>
+            <em>포만감 눈치</em>
+          </div>
+          <div class="card-visual pig-visual" aria-hidden="true">
+            <b></b>
+            <i></i>
+          </div>
+          <strong>돼지 포만감 대결</strong>
+          <small>음식을 먹여 포만도 100을 노리되 초과하면 패배</small>
+        </button>
       </section>
+
+      <nav class="home-pagination hidden" id="homePagination" aria-label="게임 목록 페이지">
+        <button class="page-button" id="prevGamePage" type="button" aria-label="이전 페이지">‹</button>
+        <span id="gamePageInfo">1 / 1</span>
+        <button class="page-button" id="nextGamePage" type="button" aria-label="다음 페이지">›</button>
+      </nav>
     </main>
 
     <main class="app hidden" id="ladderView">
@@ -314,7 +410,445 @@
       </section>
     </main>
 
+    <main class="app hidden" id="keyboardView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromKeyboard" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>키보드 쟁탈전</h1>
+          <p class="subtitle">A팀은 A/S/D, B팀은 J/K/L을 맡고 화면에 뜬 키를 먼저 누르세요.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>초록색이면 표시된 키를 누른 팀이 득점합니다. 빨간색이면 누른 팀이 감점됩니다.</span>
+        </div>
+
+        <div class="keyboard-team-guide">
+          <div><strong>A팀</strong><span>A · S · D</span></div>
+          <div><strong>B팀</strong><span>J · K · L</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startKeyboard" type="button">1분 시작</button>
+          <button class="ghost-button" id="resetKeyboard" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="keyboardResultBox">
+          <span>준비 중</span>
+          <strong>1분 시작을 누르면 키가 랜덤으로 표시됩니다.</strong>
+        </div>
+
+        <div class="keyboard-stage" id="keyboardStage">
+          <div class="keyboard-scoreboard">
+            <div>
+              <span>A팀</span>
+              <strong id="keyboardScoreA">0</strong>
+            </div>
+            <div>
+              <span>남은 시간</span>
+              <strong id="keyboardTime">60</strong>
+            </div>
+            <div>
+              <span>B팀</span>
+              <strong id="keyboardScoreB">0</strong>
+            </div>
+          </div>
+
+          <div class="keyboard-prompt idle" id="keyboardPrompt">
+            <span id="keyboardMode">READY</span>
+            <strong id="keyboardKey">?</strong>
+            <small id="keyboardHint">초록색은 득점, 빨간색은 감점</small>
+          </div>
+
+          <div class="keyboard-log" id="keyboardLog"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="gaugeView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromGauge" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>선택 누적 심리전</h1>
+          <p class="subtitle">A팀과 B팀이 번갈아 선택지를 고르고, 공동 게이지를 정확히 100으로 만드는 팀이 승리합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>선택지는 +1부터 +5까지이며, 직전에 고른 숫자는 다음 턴에 잠깁니다. 100을 넘기면 즉시 패배합니다.</span>
+        </div>
+
+        <div class="gauge-rule-list">
+          <div><strong>90 이상</strong><span>턴 제한 7초</span></div>
+          <div><strong>중반 이후</strong><span>랜덤 블라인드</span></div>
+          <div><strong>매 턴</strong><span>선택지 위치 랜덤</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startGauge" type="button">게임 시작</button>
+          <button class="ghost-button" id="resetGauge" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="gaugeResultBox">
+          <span>준비 중</span>
+          <strong>시작을 누르면 A팀부터 선택합니다.</strong>
+        </div>
+
+        <div class="gauge-stage">
+          <div class="gauge-scoreboard">
+            <div>
+              <span>A팀</span>
+              <strong id="gaugeTeamA">대기</strong>
+            </div>
+            <div>
+              <span>현재 게이지</span>
+              <strong id="gaugeValue">0 / 100</strong>
+            </div>
+            <div>
+              <span>B팀</span>
+              <strong id="gaugeTeamB">대기</strong>
+            </div>
+          </div>
+
+          <div class="gauge-meter" aria-hidden="true">
+            <i id="gaugeFill"></i>
+          </div>
+
+          <div class="gauge-turn-panel">
+            <span id="gaugeTurnLabel">READY</span>
+            <strong id="gaugeTurnText">게임 시작 대기</strong>
+            <small id="gaugeTimer">90 이상부터 7초 제한</small>
+          </div>
+
+          <div class="gauge-choices" id="gaugeChoices"></div>
+          <div class="gauge-log" id="gaugeLog"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="blackjackView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromBlackjack" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>블랙잭</h1>
+          <p class="subtitle">1팀과 2팀이 차례대로 카드를 받고, 딜러보다 21에 가까우면 승리합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>블랙잭 룰</strong>
+          <span>카드 합이 21에 가까울수록 유리합니다. A는 1 또는 11로 계산되고, J/Q/K는 10입니다. 21을 넘으면 버스트로 패배합니다.</span>
+        </div>
+
+        <div class="blackjack-rule-list">
+          <div><strong>히트</strong><span>카드 1장을 더 받기</span></div>
+          <div><strong>스탠드</strong><span>현재 점수로 멈추기</span></div>
+          <div><strong>딜러</strong><span>17 이상까지 자동 진행</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startBlackjack" type="button">새 라운드</button>
+          <button class="ghost-button" id="hitBlackjack" type="button">히트</button>
+          <button class="ghost-button" id="standBlackjack" type="button">스탠드</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="blackjackResultBox">
+          <span>준비 중</span>
+          <strong>새 라운드를 누르면 1팀부터 시작합니다.</strong>
+        </div>
+
+        <div class="blackjack-stage">
+          <div class="blackjack-turn">
+            <span id="blackjackPhase">READY</span>
+            <strong id="blackjackTurn">라운드 대기</strong>
+            <small id="blackjackHint">각 팀은 히트 또는 스탠드를 선택합니다.</small>
+          </div>
+
+          <div class="blackjack-table">
+            <article class="blackjack-hand" id="dealerHand">
+              <header><span>딜러</span><strong id="dealerScore">?</strong></header>
+              <div class="blackjack-cards" id="dealerCards"></div>
+            </article>
+            <article class="blackjack-hand" id="teamOneHand">
+              <header><span>1팀</span><strong id="teamOneScore">0</strong></header>
+              <div class="blackjack-cards" id="teamOneCards"></div>
+            </article>
+            <article class="blackjack-hand" id="teamTwoHand">
+              <header><span>2팀</span><strong id="teamTwoScore">0</strong></header>
+              <div class="blackjack-cards" id="teamTwoCards"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="racingView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromRacing" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>고속도로 레이싱</h1>
+          <p class="subtitle">1팀 령카와 2팀 쟁카가 200km 목적지까지 먼저 도착하는 팀 대결입니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>1팀 운전자 돼지와 2팀 운전자 난쟁이가 번갈아 과속, 유지, 저속을 선택합니다. 소변게이지가 100이 되면 게이지가 0으로 초기화되고 3턴 휴식합니다.</span>
+        </div>
+
+        <div class="racing-rule-list">
+          <div><strong>과속</strong><span>거리 급감 · 게이지 급증 · 돌발 30%</span></div>
+          <div><strong>유지</strong><span>거리 감소 · 게이지 증가 · 돌발 20%</span></div>
+          <div><strong>저속</strong><span>거리 약간 감소 · 게이지 약간 증가 · 돌발 10%</span></div>
+          <div><strong>휴게소</strong><span>25% 확률 등장 · 게이지 0 · 1~2턴 휴식</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startRacing" type="button">새 경기</button>
+          <button class="ghost-button" id="resetRacing" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="racingResultBox">
+          <span>준비 중</span>
+          <strong>새 경기를 누르면 1팀부터 출발합니다.</strong>
+        </div>
+
+        <div class="racing-stage">
+          <div class="racing-turn">
+            <span id="racingPhase">READY</span>
+            <strong id="racingTurn">경기 대기</strong>
+            <small id="racingHint">목적지까지 200km</small>
+          </div>
+
+          <div class="racing-road">
+            <article class="racing-lane" id="racingTeamOneLane">
+              <header><span>1팀 · 령카 · 돼지</span><strong id="racingTeamOneDistance">200km</strong></header>
+              <div class="racing-track"><i id="racingTeamOneCar">령</i></div>
+              <div class="racing-gauge"><span>소변게이지</span><b id="racingTeamOneGauge"></b><em id="racingTeamOneGaugeText">0</em></div>
+              <small id="racingTeamOneStatus">대기</small>
+            </article>
+
+            <article class="racing-lane" id="racingTeamTwoLane">
+              <header><span>2팀 · 쟁카 · 난쟁이</span><strong id="racingTeamTwoDistance">200km</strong></header>
+              <div class="racing-track"><i id="racingTeamTwoCar">쟁</i></div>
+              <div class="racing-gauge"><span>소변게이지</span><b id="racingTeamTwoGauge"></b><em id="racingTeamTwoGaugeText">0</em></div>
+              <small id="racingTeamTwoStatus">대기</small>
+            </article>
+          </div>
+
+          <div class="racing-actions" id="racingActions"></div>
+          <div class="racing-log" id="racingLog"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="diceView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromDice" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>주사위 도박 레이스</h1>
+          <p class="subtitle">1팀장과 2팀장이 번갈아 주사위 전략을 선택해 50칸 목적지까지 먼저 도착합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>안전은 느리지만 확실하고, 위험과 올인은 실패 패널티가 큽니다. 방어는 다음 실패 패널티를 1회 완화합니다.</span>
+        </div>
+
+        <div class="dice-rule-list">
+          <div><strong>안전</strong><span>1~4칸 이동 · 패널티 없음</span></div>
+          <div><strong>위험</strong><span>1~8 · 1~2면 -4칸 + 다음 턴 안전만</span></div>
+          <div><strong>올인</strong><span>1~12 · 1~4면 -6칸 + 1턴 휴식</span></div>
+          <div><strong>방어</strong><span>1~3칸 이동 · 다음 실패 패널티 완화</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startDice" type="button">새 경기</button>
+          <button class="ghost-button" id="resetDice" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="diceResultBox">
+          <span>준비 중</span>
+          <strong>새 경기를 누르면 1팀부터 시작합니다.</strong>
+        </div>
+
+        <div class="dice-stage">
+          <div class="dice-turn">
+            <span id="dicePhase">READY</span>
+            <strong id="diceTurn">경기 대기</strong>
+            <small id="diceHint">목적지까지 50칸</small>
+          </div>
+
+          <div class="dice-board">
+            <article class="dice-lane" id="diceTeamOneLane">
+              <header><span>1팀</span><strong id="diceTeamOnePosition">0 / 50</strong></header>
+              <div class="dice-track"><i id="diceTeamOneToken">1</i></div>
+              <small id="diceTeamOneStatus">대기</small>
+            </article>
+
+            <article class="dice-lane" id="diceTeamTwoLane">
+              <header><span>2팀</span><strong id="diceTeamTwoPosition">0 / 50</strong></header>
+              <div class="dice-track"><i id="diceTeamTwoToken">2</i></div>
+              <small id="diceTeamTwoStatus">대기</small>
+            </article>
+          </div>
+
+          <div class="dice-actions" id="diceActions"></div>
+          <div class="dice-log" id="diceLog"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="rouletteView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromRoulette" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>룰렛 협상전</h1>
+          <p class="subtitle">팀장이 룰렛을 직접 돌릴지, 상대에게 넘길지, 판을 조작할지 선택하는 1:1 심리전입니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>목표는 20점입니다. 조작 행동은 연속 2번까지만 가능하고, 긴장도가 100이 되면 현재 팀이 강제로 룰렛을 돌립니다.</span>
+        </div>
+
+        <div class="roulette-rule-list">
+          <div><strong>직접 돌리기</strong><span>결과를 현재 팀이 받음</span></div>
+          <div><strong>상대에게 넘기기</strong><span>결과를 상대 팀이 받음</span></div>
+          <div><strong>판 조작</strong><span>보상/벌칙 추가 또는 제거</span></div>
+          <div><strong>긴장도</strong><span>100 도달 시 강제 룰렛</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startRoulette" type="button">새 경기</button>
+          <button class="ghost-button" id="resetRoulette" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="rouletteResultBox">
+          <span>준비 중</span>
+          <strong>새 경기를 누르면 1팀부터 협상을 시작합니다.</strong>
+        </div>
+
+        <div class="roulette-stage">
+          <div class="roulette-scoreboard">
+            <div><span>1팀</span><strong id="rouletteScoreOne">0</strong></div>
+            <div><span>긴장도</span><strong id="rouletteTension">0</strong></div>
+            <div><span>2팀</span><strong id="rouletteScoreTwo">0</strong></div>
+          </div>
+
+          <div class="roulette-wheel-wrap">
+            <div class="roulette-pointer" aria-hidden="true"></div>
+            <div class="roulette-wheel" id="rouletteWheel"></div>
+            <div class="roulette-center">
+              <span id="roulettePhase">READY</span>
+              <strong id="rouletteTurn">경기 대기</strong>
+            </div>
+          </div>
+
+          <div class="roulette-meta">
+            <span id="rouletteWheelInfo">보상 4칸 / 벌칙 4칸</span>
+            <span id="rouletteLimitInfo">조작 연속 0 / 넘기기 연속 0</span>
+          </div>
+
+          <div class="roulette-actions" id="rouletteActions"></div>
+          <div class="roulette-log" id="rouletteLog"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="pigView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromPig" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>돼지 포만감 대결</h1>
+          <p class="subtitle">1팀과 2팀이 번갈아 돼지에게 음식을 주고, 포만도 100을 정확히 맞추는 팀이 승리합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>돼지의 포만도는 100까지 올라갑니다. 정확히 100이면 현재 팀 승리, 100을 초과하면 현재 팀이 패배합니다.</span>
+        </div>
+
+        <div class="pig-rule-list">
+          <div><strong>고기류</strong><span>빠르게 채우지만 초과 위험이 큼</span></div>
+          <div><strong>야채볶음</strong><span>후반 조절용 중간 선택</span></div>
+          <div><strong>사료</strong><span>마무리용 낮은 포만감</span></div>
+          <div><strong>랜덤 이벤트</strong><span>소화, 거부, 맛있음 등 30%</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="startPig" type="button">새 경기</button>
+          <button class="ghost-button" id="resetPig" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="pigResultBox">
+          <span>준비 중</span>
+          <strong>새 경기를 누르면 1팀부터 음식을 줍니다.</strong>
+        </div>
+
+        <div class="pig-stage">
+          <div class="pig-turn">
+            <span id="pigPhase">READY</span>
+            <strong id="pigTurn">경기 대기</strong>
+            <small id="pigHint">포만도 100을 정확히 맞추세요.</small>
+          </div>
+
+          <div class="pig-area" id="pigArea">
+            <div class="pig-character" id="pigCharacter">
+              <span class="pig-ear left"></span>
+              <span class="pig-ear right"></span>
+              <b>돼지</b>
+              <i></i>
+            </div>
+            <div class="pig-fullness">
+              <div class="pig-fullness-top">
+                <span>포만도</span>
+                <strong id="pigFullnessText">0 / 100</strong>
+              </div>
+              <div class="pig-meter"><i id="pigFullnessFill"></i></div>
+            </div>
+          </div>
+
+          <div class="pig-actions" id="pigActions"></div>
+          <div class="pig-log" id="pigLog"></div>
+        </div>
+      </section>
+    </main>
+
     <script src="./reaction.js"></script>
+    <script src="./keyboard.js"></script>
+    <script src="./gauge.js"></script>
+    <script src="./blackjack.js"></script>
+    <script src="./racing.js"></script>
+    <script src="./dice.js"></script>
+    <script src="./roulette.js"></script>
+    <script src="./pig.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>

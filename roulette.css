@@ -1,0 +1,250 @@
+.roulette-card {
+  --card-tint: linear-gradient(135deg, rgba(232, 93, 63, 0.14), transparent 58%);
+}
+
+.roulette-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.roulette-visual i {
+  width: 94px;
+  height: 94px;
+  border: 5px solid rgba(31, 41, 51, 0.08);
+  border-radius: 50%;
+  background: conic-gradient(
+    #50a88a 0 45deg,
+    #e85d3f 45deg 90deg,
+    #f2b84b 90deg 135deg,
+    #50a88a 135deg 180deg,
+    #e85d3f 180deg 225deg,
+    #1f2933 225deg 270deg,
+    #50a88a 270deg 315deg,
+    #e85d3f 315deg 360deg
+  );
+  box-shadow: inset 0 0 0 18px rgba(255, 250, 240, 0.88);
+}
+
+.roulette-visual b {
+  position: absolute;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 18px solid var(--ink);
+}
+
+.roulette-rule-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.roulette-rule-list div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.roulette-rule-list span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.roulette-stage {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(232, 93, 63, 0.08), transparent 34%),
+    #fffdf8;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(250px, 1fr) auto auto auto;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.roulette-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.roulette-scoreboard div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+}
+
+.roulette-scoreboard span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.roulette-scoreboard strong {
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.roulette-wheel-wrap {
+  position: relative;
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+}
+
+.roulette-pointer {
+  position: absolute;
+  top: 8px;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 28px solid var(--ink);
+}
+
+.roulette-wheel {
+  position: relative;
+  width: min(360px, 76vw);
+  aspect-ratio: 1;
+  border: 8px solid rgba(31, 41, 51, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 16px rgba(255, 250, 240, 0.34),
+    0 18px 34px rgba(57, 45, 32, 0.16);
+  transition: transform 900ms cubic-bezier(0.12, 0.64, 0.16, 1);
+}
+
+.roulette-wheel span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48%;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 1000;
+  text-align: right;
+  transform-origin: 0 0;
+  text-shadow: 0 1px 2px rgba(31, 41, 51, 0.35);
+}
+
+.roulette-center {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 50%;
+  background: rgba(255, 250, 240, 0.94);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(57, 45, 32, 0.14);
+}
+
+.roulette-center span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 1000;
+}
+
+.roulette-center strong {
+  max-width: 100px;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.roulette-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.roulette-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roulette-choice {
+  min-height: 70px;
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.roulette-choice strong {
+  font-size: 1rem;
+}
+
+.roulette-choice span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.roulette-choice:hover:not(:disabled) {
+  border-color: rgba(232, 93, 63, 0.68);
+  background: #fff7f2;
+}
+
+.roulette-choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.roulette-log {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: start;
+  overflow: auto;
+}
+
+.roulette-log b {
+  border-radius: 8px;
+  background: #f0eadf;
+  color: var(--ink);
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 720px) {
+  .roulette-rule-list,
+  .roulette-scoreboard,
+  .roulette-actions {
+    grid-template-columns: 1fr;
+  }
+}

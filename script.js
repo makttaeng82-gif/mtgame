@@ -167,6 +167,11 @@ const idiomState = {
 };
 
 const homeViewEl = document.querySelector("#homeView");
+const homeGameCards = [...document.querySelectorAll(".game-card")];
+const homePaginationEl = document.querySelector("#homePagination");
+const prevGamePageEl = document.querySelector("#prevGamePage");
+const nextGamePageEl = document.querySelector("#nextGamePage");
+const gamePageInfoEl = document.querySelector("#gamePageInfo");
 const ladderViewEl = document.querySelector("#ladderView");
 const wheelViewEl = document.querySelector("#wheelView");
 const timerViewEl = document.querySelector("#timerView");
@@ -202,18 +207,25 @@ const idiomCountEl = document.querySelector("#idiomCount");
 const idiomWordEl = document.querySelector("#idiomWord");
 const idiomMeaningEl = document.querySelector("#idiomMeaning");
 const idiomMeaningListEl = document.querySelector("#idiomMeaningList");
+const HOME_PAGE_SIZE = 8;
+let homeGamePage = 0;
 
 const fireworksEl = document.createElement("div");
 fireworksEl.className = "fireworks";
 const fanfarePopupEl = document.createElement("div");
 fanfarePopupEl.className = "fanfare-popup";
+const eventPopupEl = document.createElement("div");
+eventPopupEl.className = "event-popup";
 document.body.append(fireworksEl);
 document.body.append(fanfarePopupEl);
+document.body.append(eventPopupEl);
 
 document.querySelector("#openLadder").addEventListener("click", showLadder);
 document.querySelector("#openWheel").addEventListener("click", showWheel);
 document.querySelector("#openTimer").addEventListener("click", showTimer);
 document.querySelector("#openIdiom").addEventListener("click", showIdiom);
+prevGamePageEl.addEventListener("click", () => setHomeGamePage(homeGamePage - 1));
+nextGamePageEl.addEventListener("click", () => setHomeGamePage(homeGamePage + 1));
 document.querySelector("#backHomeFromLadder").addEventListener("click", showHome);
 document.querySelector("#backHomeFromWheel").addEventListener("click", showHome);
 document.querySelector("#backHomeFromTimer").addEventListener("click", showHome);
@@ -252,6 +264,7 @@ function showHome() {
   timerViewEl.classList.add("hidden");
   idiomViewEl.classList.add("hidden");
   homeViewEl.classList.remove("hidden");
+  renderHomeGamePage();
 }
 
 function showLadder() {
@@ -288,6 +301,32 @@ function showIdiom() {
   timerViewEl.classList.add("hidden");
   idiomViewEl.classList.remove("hidden");
   renderIdiom();
+}
+
+function setHomeGamePage(nextPage) {
+  const pageCount = getHomeGamePageCount();
+  homeGamePage = Math.min(Math.max(nextPage, 0), pageCount - 1);
+  renderHomeGamePage();
+}
+
+function getHomeGamePageCount() {
+  return Math.max(1, Math.ceil(homeGameCards.length / HOME_PAGE_SIZE));
+}
+
+function renderHomeGamePage() {
+  const pageCount = getHomeGamePageCount();
+  homeGamePage = Math.min(homeGamePage, pageCount - 1);
+  const start = homeGamePage * HOME_PAGE_SIZE;
+  const end = start + HOME_PAGE_SIZE;
+
+  homeGameCards.forEach((card, index) => {
+    card.classList.toggle("hidden", index < start || index >= end);
+  });
+
+  homePaginationEl.classList.toggle("hidden", pageCount <= 1);
+  gamePageInfoEl.textContent = `${homeGamePage + 1} / ${pageCount}`;
+  prevGamePageEl.disabled = homeGamePage === 0;
+  nextGamePageEl.disabled = homeGamePage === pageCount - 1;
 }
 
 function clampCount(count) {
@@ -403,6 +442,29 @@ function triggerFanfare(message) {
     fireworksEl.innerHTML = "";
     fanfarePopupEl.classList.remove("show");
   }, 1200);
+}
+
+function triggerEventPopup(title, message = "", tone = "event") {
+  eventPopupEl.innerHTML = "";
+  eventPopupEl.className = `event-popup ${tone}`;
+
+  const titleEl = document.createElement("strong");
+  titleEl.textContent = title;
+  eventPopupEl.append(titleEl);
+
+  if (message) {
+    const messageEl = document.createElement("span");
+    messageEl.textContent = message;
+    eventPopupEl.append(messageEl);
+  }
+
+  eventPopupEl.classList.remove("show");
+  void eventPopupEl.offsetWidth;
+  eventPopupEl.classList.add("show");
+
+  window.setTimeout(() => {
+    eventPopupEl.classList.remove("show");
+  }, 1300);
 }
 
 function setLadderCount(nextCount) {
@@ -820,10 +882,10 @@ function spinWheel() {
   wheelState.selectedResult = getWheelResultForSelection();
 
   const slice = (Math.PI * 2) / wheelState.count;
-  const selectedCenter = wheelState.selectedIndex * slice - Math.PI / 2 + slice / 2;
-  const pointerAngle = -Math.PI / 2;
+  const selectedCenter = getWheelSliceCenterAngle(wheelState.selectedIndex);
+  const pointerAngle = getWheelPointerAngle();
   const fullTurns = Math.PI * 2 * (8 + Math.floor(Math.random() * 3));
-  const targetRotation = fullTurns + pointerAngle - selectedCenter;
+  const targetRotation = fullTurns + normalizeWheelAngle(pointerAngle - selectedCenter);
   const startRotation = wheelState.rotation;
   const startedAt = performance.now();
   const duration = 4200;
@@ -848,6 +910,20 @@ function spinWheel() {
   }
 
   wheelState.animationFrame = requestAnimationFrame(tick);
+}
+
+function getWheelPointerAngle() {
+  return -Math.PI / 2;
+}
+
+function getWheelSliceCenterAngle(index) {
+  const slice = (Math.PI * 2) / wheelState.count;
+  return index * slice - Math.PI / 2 + slice / 2;
+}
+
+function normalizeWheelAngle(angle) {
+  const fullCircle = Math.PI * 2;
+  return ((angle % fullCircle) + fullCircle) % fullCircle;
 }
 
 function stopWheelAnimation() {
@@ -949,6 +1025,7 @@ function drawWheel() {
   }
 
   wheelCtx.restore();
+  drawWheelPointer(centerX, centerY, radius);
   wheelCtx.fillStyle = "#1f2933";
   wheelCtx.beginPath();
   wheelCtx.arc(centerX, centerY, 28, 0, Math.PI * 2);
@@ -958,6 +1035,21 @@ function drawWheel() {
   wheelCtx.textAlign = "center";
   wheelCtx.textBaseline = "middle";
   wheelCtx.fillText("START", centerX, centerY);
+}
+
+function drawWheelPointer(centerX, centerY, radius) {
+  wheelCtx.save();
+  wheelCtx.fillStyle = "#1f2933";
+  wheelCtx.strokeStyle = "#fffaf0";
+  wheelCtx.lineWidth = 3;
+  wheelCtx.beginPath();
+  wheelCtx.moveTo(centerX, centerY - radius - 12);
+  wheelCtx.lineTo(centerX - 14, centerY - radius - 40);
+  wheelCtx.lineTo(centerX + 14, centerY - radius - 40);
+  wheelCtx.closePath();
+  wheelCtx.fill();
+  wheelCtx.stroke();
+  wheelCtx.restore();
 }
 
 function renderWheel() {
@@ -1337,6 +1429,7 @@ window.addEventListener("resize", () => {
   if (!wheelViewEl.classList.contains("hidden")) drawWheel();
 });
 
+renderHomeGamePage();
 renderLadder();
 renderWheel();
 renderTimer();

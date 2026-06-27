@@ -1,0 +1,165 @@
+.keyboard-card {
+  --card-tint: linear-gradient(135deg, rgba(47, 154, 159, 0.16), transparent 60%);
+}
+
+.keyboard-visual {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 14px;
+}
+
+.keyboard-visual b {
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  font-weight: 1000;
+}
+
+.keyboard-visual b:nth-child(-n + 3) {
+  color: #238b67;
+}
+
+.keyboard-visual b:nth-child(n + 4) {
+  color: #bd3f2c;
+}
+
+.keyboard-team-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.keyboard-team-guide div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.keyboard-team-guide span {
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.keyboard-stage {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at center, rgba(255, 250, 240, 0.96), rgba(255, 250, 240, 0.72)),
+    linear-gradient(90deg, rgba(47, 154, 159, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(47, 154, 159, 0.08) 1px, transparent 1px),
+    #fffdf8;
+  background-size: auto, 34px 34px, 34px 34px, auto;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(240px, 1fr) auto;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.keyboard-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.keyboard-scoreboard div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.keyboard-scoreboard span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.keyboard-scoreboard strong {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1;
+}
+
+.keyboard-prompt {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  transition:
+    background 120ms ease,
+    transform 120ms ease;
+}
+
+.keyboard-prompt.green {
+  background: #238b67;
+  transform: scale(1.01);
+}
+
+.keyboard-prompt.red {
+  background: #bd3f2c;
+}
+
+.keyboard-prompt.locked {
+  background: #4a8ecf;
+}
+
+.keyboard-prompt span,
+.keyboard-prompt small {
+  color: rgba(255, 250, 240, 0.82);
+  font-weight: 900;
+}
+
+.keyboard-prompt strong {
+  font-size: clamp(5rem, 18vw, 11rem);
+  line-height: 0.9;
+}
+
+.keyboard-log {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: start;
+  overflow: auto;
+}
+
+.keyboard-log b {
+  border-radius: 8px;
+  background: #f0eadf;
+  color: var(--ink);
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 560px) {
+  .keyboard-scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  .keyboard-team-guide {
+    grid-template-columns: 1fr;
+  }
+}

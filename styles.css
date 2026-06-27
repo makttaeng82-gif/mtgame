@@ -272,6 +272,40 @@ button {
   opacity: 0.62;
 }
 
+.home-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-pagination span {
+  min-width: 70px;
+  color: var(--muted);
+  font-weight: 1000;
+  text-align: center;
+}
+
+.page-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.94);
+  color: var(--ink);
+  font-size: 1.6rem;
+  font-weight: 1000;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(57, 45, 32, 0.08);
+}
+
+.page-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+  box-shadow: none;
+}
+
 .app {
   width: min(1180px, calc(100% - 32px));
   min-height: 100vh;
@@ -840,6 +874,57 @@ canvas {
   animation: popWinner 1200ms ease forwards;
 }
 
+.event-popup {
+  position: fixed;
+  left: 50%;
+  top: 23%;
+  z-index: 22;
+  width: min(520px, calc(100% - 36px));
+  border: 2px solid rgba(255, 255, 255, 0.86);
+  border-radius: 8px;
+  background: #1f2933;
+  box-shadow: 0 20px 54px rgba(31, 41, 51, 0.24);
+  color: #fffaf0;
+  padding: 16px 20px;
+  display: grid;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.event-popup.event {
+  background: #4a8ecf;
+}
+
+.event-popup.good {
+  background: #50a88a;
+}
+
+.event-popup.bad {
+  background: #bd3f2c;
+}
+
+.event-popup.warning {
+  background: #1f2933;
+}
+
+.event-popup strong {
+  font-size: clamp(1.35rem, 4vw, 2.35rem);
+  line-height: 1.05;
+}
+
+.event-popup span {
+  color: rgba(255, 250, 240, 0.88);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.event-popup.show {
+  animation: popEvent 1300ms ease forwards;
+}
+
 @keyframes fanfare {
   0% {
     opacity: 1;
@@ -853,6 +938,31 @@ canvas {
   100% {
     opacity: 0;
     transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--r));
+  }
+}
+
+@keyframes popEvent {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -52%) scale(0.86);
+  }
+
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  24% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) scale(0.96);
   }
 }
 

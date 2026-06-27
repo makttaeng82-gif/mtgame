@@ -1,0 +1,316 @@
+.pig-card {
+  --card-tint: linear-gradient(135deg, rgba(232, 93, 63, 0.13), transparent 58%);
+}
+
+.pig-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.pig-visual b {
+  width: 92px;
+  height: 68px;
+  border-radius: 48% 48% 42% 42%;
+  background: #f6a8b7;
+  box-shadow:
+    inset 0 -10px 0 rgba(232, 93, 63, 0.12),
+    0 12px 22px rgba(57, 45, 32, 0.1);
+}
+
+.pig-visual b::before,
+.pig-visual b::after {
+  position: absolute;
+  top: 28px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  content: "";
+}
+
+.pig-visual b::before {
+  left: calc(50% - 24px);
+}
+
+.pig-visual b::after {
+  right: calc(50% - 24px);
+}
+
+.pig-visual i {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffd1da;
+  transform: translateY(4px);
+}
+
+.pig-rule-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.pig-rule-list div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.pig-rule-list span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.pig-stage {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(246, 168, 183, 0.16), transparent 36%),
+    #fffdf8;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(260px, 1fr) auto auto;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.pig-turn {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.pig-turn span,
+.pig-turn small {
+  color: rgba(255, 250, 240, 0.78);
+  font-weight: 900;
+}
+
+.pig-turn strong {
+  font-size: clamp(1.8rem, 6vw, 3.8rem);
+  line-height: 1;
+}
+
+.pig-area {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+}
+
+.pig-area.danger,
+.pig-area.critical {
+  background:
+    linear-gradient(135deg, rgba(232, 93, 63, 0.13), transparent 46%),
+    rgba(255, 255, 255, 0.84);
+}
+
+.pig-character {
+  position: relative;
+  width: min(280px, 64vw);
+  aspect-ratio: 1.25;
+  border-radius: 48% 48% 42% 42%;
+  background: #f6a8b7;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: clamp(2rem, 8vw, 4.8rem);
+  font-weight: 1000;
+  box-shadow:
+    inset 0 -24px 0 rgba(232, 93, 63, 0.13),
+    0 18px 34px rgba(57, 45, 32, 0.14);
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.pig-character.danger {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.pig-character.critical {
+  background: #f48b9e;
+  animation: pig-shake 180ms linear infinite;
+}
+
+.pig-character b {
+  position: relative;
+  z-index: 2;
+  font-size: 0.42em;
+}
+
+.pig-character i {
+  position: absolute;
+  top: 56%;
+  width: 76px;
+  height: 42px;
+  border-radius: 999px;
+  background: #ffd1da;
+  box-shadow: inset 0 -5px 0 rgba(232, 93, 63, 0.12);
+}
+
+.pig-character i::before,
+.pig-character i::after {
+  position: absolute;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bd3f2c;
+  content: "";
+}
+
+.pig-character i::before {
+  left: 20px;
+}
+
+.pig-character i::after {
+  right: 20px;
+}
+
+.pig-ear {
+  position: absolute;
+  top: -10px;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px 42px 14px 42px;
+  background: #f6a8b7;
+  z-index: 0;
+}
+
+.pig-ear.left {
+  left: 24px;
+  transform: rotate(-22deg);
+}
+
+.pig-ear.right {
+  right: 24px;
+  transform: rotate(112deg);
+}
+
+.pig-fullness {
+  width: min(520px, 100%);
+  display: grid;
+  gap: 8px;
+}
+
+.pig-fullness-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-weight: 1000;
+}
+
+.pig-meter {
+  height: 24px;
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 999px;
+  background: rgba(31, 41, 51, 0.08);
+  overflow: hidden;
+}
+
+.pig-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #50a88a, #f2b84b 70%, #e85d3f);
+  transition: width 180ms ease;
+}
+
+.pig-actions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pig-choice {
+  min-height: 74px;
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pig-choice strong {
+  font-size: 1rem;
+}
+
+.pig-choice span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.pig-choice:hover:not(:disabled) {
+  border-color: rgba(232, 93, 63, 0.68);
+  background: #fff7f8;
+}
+
+.pig-choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.pig-log {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: start;
+  overflow: auto;
+}
+
+.pig-log b {
+  border-radius: 8px;
+  background: #f0eadf;
+  color: var(--ink);
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+@keyframes pig-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1.03);
+  }
+
+  50% {
+    transform: translateX(3px) rotate(1deg) scale(1.03);
+  }
+}
+
+@media (max-width: 720px) {
+  .pig-rule-list,
+  .pig-actions {
+    grid-template-columns: 1fr;
+  }
+}

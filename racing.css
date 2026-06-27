@@ -1,0 +1,274 @@
+.racing-card {
+  --card-tint: linear-gradient(135deg, rgba(74, 142, 207, 0.18), transparent 58%);
+}
+
+.racing-visual {
+  position: relative;
+  padding: 16px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.racing-visual i {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 34px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(255, 250, 240, 0.9) 48% 54%, transparent 54%),
+    #334155;
+  transform: translateY(-50%);
+}
+
+.racing-visual b {
+  position: relative;
+  z-index: 1;
+  width: 48px;
+  height: 34px;
+  border: 2px solid rgba(255, 250, 240, 0.9);
+  border-radius: 8px;
+  background: #e85d3f;
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-weight: 1000;
+}
+
+.racing-visual b:nth-of-type(2) {
+  justify-self: end;
+  background: #4a8ecf;
+}
+
+.racing-rule-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.racing-rule-list div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.racing-rule-list span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.racing-stage {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(74, 142, 207, 0.08), transparent 38%),
+    #fffdf8;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.racing-turn {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.racing-turn span,
+.racing-turn small {
+  color: rgba(255, 250, 240, 0.78);
+  font-weight: 900;
+}
+
+.racing-turn strong {
+  font-size: clamp(1.8rem, 6vw, 3.8rem);
+  line-height: 1;
+}
+
+.racing-road {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+}
+
+.racing-lane {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.racing-lane.active {
+  border-color: rgba(74, 142, 207, 0.85);
+  box-shadow: inset 0 0 0 2px rgba(74, 142, 207, 0.18);
+}
+
+.racing-lane header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.racing-lane header span,
+.racing-lane small {
+  color: var(--muted);
+  font-weight: 1000;
+}
+
+.racing-lane header strong {
+  font-size: 1.4rem;
+}
+
+.racing-track {
+  position: relative;
+  height: 54px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(255, 250, 240, 0.88) 48% 52%, transparent 52%),
+    repeating-linear-gradient(90deg, #334155 0 52px, #3f4d60 52px 104px);
+  overflow: hidden;
+}
+
+.racing-track::after {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #f2b84b;
+  content: "";
+}
+
+.racing-track i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 52px;
+  height: 34px;
+  border: 2px solid rgba(255, 250, 240, 0.9);
+  border-radius: 8px;
+  background: #e85d3f;
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 1000;
+  transform: translate(-50%, -50%);
+  transition: left 260ms ease;
+}
+
+#racingTeamTwoCar {
+  background: #4a8ecf;
+}
+
+.racing-gauge {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.racing-gauge span,
+.racing-gauge em {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 1000;
+}
+
+.racing-gauge b {
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #50a88a, #f2b84b 65%, #e85d3f);
+  box-shadow: inset 0 0 0 1px rgba(31, 41, 51, 0.08);
+  transition: width 180ms ease;
+}
+
+.racing-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.racing-choice {
+  min-height: 72px;
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.racing-choice strong {
+  font-size: 1.02rem;
+}
+
+.racing-choice span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.racing-choice:hover:not(:disabled) {
+  border-color: rgba(74, 142, 207, 0.7);
+  background: #f4f9ff;
+}
+
+.racing-choice.rest {
+  background: #fff7dc;
+}
+
+.racing-choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.racing-log {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-content: start;
+  overflow: auto;
+}
+
+.racing-log b {
+  border-radius: 8px;
+  background: #f0eadf;
+  color: var(--ink);
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 720px) {
+  .racing-rule-list,
+  .racing-actions {
+    grid-template-columns: 1fr;
+  }
+}
