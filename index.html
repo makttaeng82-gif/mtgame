@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="./dice.css" />
     <link rel="stylesheet" href="./roulette.css" />
     <link rel="stylesheet" href="./pig.css" />
+    <link rel="stylesheet" href="./country.css" />
+    <link rel="stylesheet" href="./proverb.css" />
+    <link rel="stylesheet" href="./people.css" />
   </head>
   <body>
     <main class="home-screen" id="homeView">
@@ -164,6 +167,66 @@
           <strong>돼지 포만감 대결</strong>
           <small>음식을 먹여 포만도 100을 노리되 초과하면 패배</small>
         </button>
+        <button class="game-card country-card active-game" id="openCountry" type="button">
+          <div class="card-topline">
+            <span>13</span>
+            <em>국기 퀴즈</em>
+          </div>
+          <div class="card-visual country-visual" aria-hidden="true">
+            <b></b>
+            <i></i>
+          </div>
+          <strong>국가 맞추기</strong>
+          <small>국기를 보고 제한 시간 안에 나라 이름을 많이 맞히기</small>
+        </button>
+        <button class="game-card proverb-card active-game" id="openProverb" type="button">
+          <div class="card-topline">
+            <span>14</span>
+            <em>속담 퀴즈</em>
+          </div>
+          <div class="card-visual proverb-visual" aria-hidden="true">
+            <b>말</b><b>뜻</b>
+            <i></i>
+          </div>
+          <strong>속담 맞추기</strong>
+          <small>속담을 보고 뜻을 설명하거나 이어 말하며 많이 맞히기</small>
+        </button>
+        <button class="game-card people-card hidden" id="openPeople" type="button">
+          <div class="card-topline">
+            <span>15</span>
+            <em>인물 퀴즈</em>
+          </div>
+          <div class="card-visual people-visual" aria-hidden="true">
+            <b></b>
+            <i></i>
+          </div>
+          <strong>인물 맞추기</strong>
+          <small>사진을 보고 제한 시간 안에 인물 이름을 많이 맞히기</small>
+        </button>
+        <a class="game-card people-card active-game" href="https://machugi.io/quiz/jrCNhhk2g1k5jjyPQJBa" target="_blank" rel="noopener noreferrer">
+          <div class="card-topline">
+            <span>15</span>
+            <em>외부 퀴즈</em>
+          </div>
+          <div class="card-visual people-visual" aria-hidden="true">
+            <b></b>
+            <i></i>
+          </div>
+          <strong>종합인물퀴즈</strong>
+          <small>새 창에서 인물 퀴즈 열기</small>
+        </a>
+        <a class="game-card people-card active-game" href="https://machugi.io/quiz/U8UV4NqMCzJWV5SkxXUV" target="_blank" rel="noopener noreferrer">
+          <div class="card-topline">
+            <span>16</span>
+            <em>외부 퀴즈</em>
+          </div>
+          <div class="card-visual people-visual" aria-hidden="true">
+            <b></b>
+            <i></i>
+          </div>
+          <strong>무한도전 짤</strong>
+          <small>새 창에서 퀴즈 열기</small>
+        </a>
       </section>
 
       <nav class="home-pagination hidden" id="homePagination" aria-label="게임 목록 페이지">
@@ -337,7 +400,7 @@
         <div class="title-group">
           <p class="eyebrow">Travel Mini Game</p>
           <h1>사자성어</h1>
-          <p class="subtitle">1라운드와 2라운드로 나눠 3분 동안 더 많이 맞힌 쪽이 승리합니다.</p>
+          <p class="subtitle">1라운드와 2라운드로 나눠 제한 시간 동안 더 많이 맞힌 쪽이 승리합니다.</p>
         </div>
 
         <div class="idiom-rule-box">
@@ -345,8 +408,17 @@
           <span>100개를 50개씩 나눠 쓰며, 1라운드에 나온 사자성어는 2라운드에 나오지 않습니다.</span>
         </div>
 
+        <div class="control-row">
+          <button class="icon-button" id="decreaseIdiomTime" type="button" aria-label="시간 줄이기">-</button>
+          <div class="count-display">
+            <span id="idiomDuration">3:00</span>
+            <small>시간</small>
+          </div>
+          <button class="icon-button" id="increaseIdiomTime" type="button" aria-label="시간 늘리기">+</button>
+        </div>
+
         <div class="actions">
-          <button class="primary-button" id="nextIdiom" type="button">3분 시작</button>
+          <button class="primary-button" id="nextIdiom" type="button">라운드 시작</button>
           <button class="ghost-button" id="shuffleIdiom" type="button">새로 섞기</button>
         </div>
       </section>
@@ -361,7 +433,7 @@
           <div class="idiom-card-large">
             <span id="idiomCount">0번째 문제</span>
             <strong id="idiomWord">準備</strong>
-            <small id="idiomMeaning">뜻은 3분이 끝난 뒤에만 공개됩니다.</small>
+            <small id="idiomMeaning">뜻은 라운드가 끝난 뒤에만 공개됩니다.</small>
           </div>
           <div class="idiom-actions">
             <button class="primary-button" id="passIdiom" type="button">통과</button>
@@ -841,6 +913,171 @@
       </section>
     </main>
 
+    <main class="app hidden" id="countryView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromCountry" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>국가 맞추기</h1>
+          <p class="subtitle">국기를 보고 제한 시간 안에 나라 이름을 많이 맞히는 팀이 승리합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>100개국을 50개씩 나눠 쓰며, 1라운드에 나온 국가는 2라운드에 나오지 않습니다.</span>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreaseCountryTime" type="button" aria-label="시간 줄이기">-</button>
+          <div class="count-display">
+            <span id="countryDuration">3:00</span>
+            <small>시간</small>
+          </div>
+          <button class="icon-button" id="increaseCountryTime" type="button" aria-label="시간 늘리기">+</button>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="nextCountry" type="button">라운드 시작</button>
+          <button class="ghost-button" id="shuffleCountry" type="button">새로 섞기</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="countryResultBox">
+          <span>제시어</span>
+          <strong>라운드 시작을 눌러 시작하세요.</strong>
+        </div>
+
+        <div class="country-stage">
+          <div class="country-card-large">
+            <span id="countryCount">0번째 문제</span>
+            <div class="country-flag-wrap">
+              <img id="countryFlag" alt="국기" />
+            </div>
+            <strong id="countryName">준비</strong>
+            <small id="countryHint">정답은 라운드가 끝난 뒤에 공개됩니다.</small>
+          </div>
+          <div class="country-reveal-actions">
+            <button class="ghost-button" id="revealCountry" type="button">정답확인</button>
+          </div>
+          <div class="idiom-actions">
+            <button class="primary-button" id="passCountry" type="button">정답</button>
+            <button class="ghost-button" id="skipCountry" type="button">스킵</button>
+          </div>
+          <div class="country-answer-list hidden" id="countryAnswerList"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="proverbView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromProverb" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>속담 맞추기</h1>
+          <p class="subtitle">1라운드와 2라운드로 나눠 제한 시간 동안 더 많이 맞힌 쪽이 승리합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>속담 100개를 50개씩 나눠 쓰며, 1라운드에 나온 속담은 2라운드에 나오지 않습니다.</span>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreaseProverbTime" type="button" aria-label="시간 줄이기">-</button>
+          <div class="count-display">
+            <span id="proverbDuration">3:00</span>
+            <small>시간</small>
+          </div>
+          <button class="icon-button" id="increaseProverbTime" type="button" aria-label="시간 늘리기">+</button>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="nextProverb" type="button">라운드 시작</button>
+          <button class="ghost-button" id="shuffleProverb" type="button">새로 섞기</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="proverbResultBox">
+          <span>제시어</span>
+          <strong>라운드 시작을 눌러 시작하세요.</strong>
+        </div>
+
+        <div class="proverb-stage">
+          <div class="proverb-card-large">
+            <span id="proverbCount">0번째 문제</span>
+            <strong id="proverbWord">준비</strong>
+            <small id="proverbMeaning">뜻은 라운드가 끝난 뒤에만 공개됩니다.</small>
+          </div>
+          <div class="idiom-actions">
+            <button class="primary-button" id="passProverb" type="button">통과</button>
+            <button class="ghost-button" id="skipProverb" type="button">스킵</button>
+          </div>
+          <div class="proverb-meaning-list hidden" id="proverbMeaningList"></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="app hidden" id="peopleView">
+      <section class="panel setup-panel">
+        <button class="back-button" id="backHomeFromPeople" type="button">← 게임 목록</button>
+
+        <div class="title-group">
+          <p class="eyebrow">Travel Mini Game</p>
+          <h1>인물 맞추기</h1>
+          <p class="subtitle">사진을 보고 1팀과 2팀이 제한 시간 동안 더 많이 맞힌 쪽이 승리합니다.</p>
+        </div>
+
+        <div class="idiom-rule-box">
+          <strong>진행 방식</strong>
+          <span>총 300명입니다. 과학자 60명, 한국 정치인 30명, 애니 캐릭터 90명, 한국 연예인 120명으로 구성됩니다.</span>
+        </div>
+
+        <div class="control-row">
+          <button class="icon-button" id="decreasePeopleTime" type="button" aria-label="시간 줄이기">-</button>
+          <div class="count-display">
+            <span id="peopleDuration">3:00</span>
+            <small>시간</small>
+          </div>
+          <button class="icon-button" id="increasePeopleTime" type="button" aria-label="시간 늘리기">+</button>
+        </div>
+
+        <div class="actions">
+          <button class="primary-button" id="nextPeople" type="button">1팀 시작</button>
+          <button class="ghost-button" id="shufflePeople" type="button">새로 섞기</button>
+        </div>
+      </section>
+
+      <section class="panel game-panel">
+        <div class="result-box" id="peopleResultBox">
+          <span>제시어</span>
+          <strong>1팀 시작을 눌러 시작하세요.</strong>
+        </div>
+
+        <div class="people-stage">
+          <div class="people-card-large">
+            <span id="peopleCount">0번째 문제</span>
+            <div class="people-image-wrap">
+              <img id="peopleImage" alt="인물 사진" />
+            </div>
+            <strong id="peopleName">준비</strong>
+            <small id="peopleHint">정답확인을 누르면 인물 이름이 공개됩니다.</small>
+          </div>
+          <div class="people-reveal-actions">
+            <button class="ghost-button" id="revealPeople" type="button">정답확인</button>
+          </div>
+          <div class="idiom-actions">
+            <button class="primary-button" id="passPeople" type="button">정답</button>
+            <button class="ghost-button" id="skipPeople" type="button">스킵</button>
+          </div>
+          <div class="people-answer-list hidden" id="peopleAnswerList"></div>
+        </div>
+      </section>
+    </main>
+
     <script src="./reaction.js"></script>
     <script src="./keyboard.js"></script>
     <script src="./gauge.js"></script>
@@ -849,6 +1086,8 @@
     <script src="./dice.js"></script>
     <script src="./roulette.js"></script>
     <script src="./pig.js"></script>
+    <script src="./country.js"></script>
+    <script src="./proverb.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>

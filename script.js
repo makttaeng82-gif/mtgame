@@ -1,6 +1,10 @@
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 6;
 const ROWS = 10;
+const TIMER_HIDE_BEFORE_SECONDS = 2;
+const IDIOM_MIN_DURATION_MS = 60000;
+const IDIOM_MAX_DURATION_MS = 180000;
+const IDIOM_DURATION_STEP_MS = 30000;
 
 const DEFAULT_NAMES = ["1번", "2번", "3번", "4번", "5번", "6번"];
 const DEFAULT_RESULTS = ["당첨", "꽝", "꽝", "꽝", "꽝", "꽝"];
@@ -167,7 +171,7 @@ const idiomState = {
 };
 
 const homeViewEl = document.querySelector("#homeView");
-const homeGameCards = [...document.querySelectorAll(".game-card")];
+const homeGameCards = [...document.querySelectorAll(".game-card.active-game")];
 const homePaginationEl = document.querySelector("#homePagination");
 const prevGamePageEl = document.querySelector("#prevGamePage");
 const nextGamePageEl = document.querySelector("#nextGamePage");
@@ -176,6 +180,9 @@ const ladderViewEl = document.querySelector("#ladderView");
 const wheelViewEl = document.querySelector("#wheelView");
 const timerViewEl = document.querySelector("#timerView");
 const idiomViewEl = document.querySelector("#idiomView");
+const countryViewEl = document.querySelector("#countryView");
+const proverbViewEl = document.querySelector("#proverbView");
+const peopleViewEl = document.querySelector("#peopleView");
 
 const playersEl = document.querySelector("#players");
 const resultsEl = document.querySelector("#results");
@@ -203,6 +210,9 @@ const timerHintEl = document.querySelector("#timerHint");
 const timerRecordsEl = document.querySelector("#timerRecords");
 
 const idiomResultBoxEl = document.querySelector("#idiomResultBox");
+const idiomDurationEl = document.querySelector("#idiomDuration");
+const decreaseIdiomTimeEl = document.querySelector("#decreaseIdiomTime");
+const increaseIdiomTimeEl = document.querySelector("#increaseIdiomTime");
 const idiomCountEl = document.querySelector("#idiomCount");
 const idiomWordEl = document.querySelector("#idiomWord");
 const idiomMeaningEl = document.querySelector("#idiomMeaning");
@@ -250,6 +260,8 @@ document.querySelector("#resetTimerGame").addEventListener("click", resetTimerGa
 
 document.querySelector("#nextIdiom").addEventListener("click", nextIdiom);
 document.querySelector("#shuffleIdiom").addEventListener("click", resetIdiomDeck);
+document.querySelector("#decreaseIdiomTime").addEventListener("click", () => setIdiomDuration(idiomState.durationMs - IDIOM_DURATION_STEP_MS));
+document.querySelector("#increaseIdiomTime").addEventListener("click", () => setIdiomDuration(idiomState.durationMs + IDIOM_DURATION_STEP_MS));
 document.querySelector("#passIdiom").addEventListener("click", passIdiom);
 document.querySelector("#skipIdiom").addEventListener("click", skipIdiom);
 
@@ -263,6 +275,9 @@ function showHome() {
   wheelViewEl.classList.add("hidden");
   timerViewEl.classList.add("hidden");
   idiomViewEl.classList.add("hidden");
+  countryViewEl?.classList.add("hidden");
+  proverbViewEl?.classList.add("hidden");
+  peopleViewEl?.classList.add("hidden");
   homeViewEl.classList.remove("hidden");
   renderHomeGamePage();
 }
@@ -272,6 +287,9 @@ function showLadder() {
   wheelViewEl.classList.add("hidden");
   timerViewEl.classList.add("hidden");
   idiomViewEl.classList.add("hidden");
+  countryViewEl?.classList.add("hidden");
+  proverbViewEl?.classList.add("hidden");
+  peopleViewEl?.classList.add("hidden");
   ladderViewEl.classList.remove("hidden");
   renderLadder();
 }
@@ -281,6 +299,9 @@ function showWheel() {
   ladderViewEl.classList.add("hidden");
   timerViewEl.classList.add("hidden");
   idiomViewEl.classList.add("hidden");
+  countryViewEl?.classList.add("hidden");
+  proverbViewEl?.classList.add("hidden");
+  peopleViewEl?.classList.add("hidden");
   wheelViewEl.classList.remove("hidden");
   renderWheel();
 }
@@ -290,6 +311,9 @@ function showTimer() {
   ladderViewEl.classList.add("hidden");
   wheelViewEl.classList.add("hidden");
   idiomViewEl.classList.add("hidden");
+  countryViewEl?.classList.add("hidden");
+  proverbViewEl?.classList.add("hidden");
+  peopleViewEl?.classList.add("hidden");
   timerViewEl.classList.remove("hidden");
   renderTimer();
 }
@@ -299,6 +323,9 @@ function showIdiom() {
   ladderViewEl.classList.add("hidden");
   wheelViewEl.classList.add("hidden");
   timerViewEl.classList.add("hidden");
+  countryViewEl?.classList.add("hidden");
+  proverbViewEl?.classList.add("hidden");
+  peopleViewEl?.classList.add("hidden");
   idiomViewEl.classList.remove("hidden");
   renderIdiom();
 }
@@ -1067,7 +1094,7 @@ function setTimerCount(nextCount) {
 }
 
 function setTargetTime(nextTime) {
-  timerState.targetSeconds = Math.max(3, Math.min(10, nextTime));
+  timerState.targetSeconds = Math.max(5, Math.min(10, nextTime));
   resetTimerGame();
 }
 
@@ -1110,6 +1137,7 @@ function recordTimerAttempt() {
 
   stopTimerLoop();
   timerState.running = false;
+  setTimerDisplayHidden(false);
   timerDisplayEl.textContent = elapsed.toFixed(2);
   timerState.records[timerState.currentIndex] = {
     elapsed,
@@ -1158,7 +1186,12 @@ function stopTimerLoop() {
 function tickTimer() {
   const elapsed = (performance.now() - timerState.startedAt) / 1000;
   timerDisplayEl.textContent = elapsed.toFixed(2);
+  setTimerDisplayHidden(elapsed >= timerState.targetSeconds - TIMER_HIDE_BEFORE_SECONDS);
   timerState.animationFrame = requestAnimationFrame(tickTimer);
+}
+
+function setTimerDisplayHidden(isHidden) {
+  timerDisplayEl.classList.toggle("timer-display-hidden", isHidden);
 }
 
 function renderTimerInputs() {
@@ -1211,6 +1244,7 @@ function renderTimer() {
   timerTurnLabelEl.textContent = timerState.finished
     ? "완료"
     : `${timerState.currentIndex + 1}번 ${getDisplayName(timerState, timerState.currentIndex)}`;
+  if (!timerState.running) setTimerDisplayHidden(false);
   timerDisplayEl.textContent = timerState.running ? timerDisplayEl.textContent : "0.00";
   timerHintEl.textContent = `목표 ${timerState.targetSeconds}초에 가장 가까운 사람이 승리`;
 }
@@ -1220,6 +1254,19 @@ function resetIdiomDeck() {
   prepareIdiomMatch();
   renderIdiom();
   setMessage(idiomResultBoxEl, "새 대결", "1라운드와 2라운드 문제를 50개씩 나눴어요.");
+}
+
+function setIdiomDuration(nextDurationMs) {
+  if (idiomState.running) return;
+  idiomState.durationMs = Math.max(IDIOM_MIN_DURATION_MS, Math.min(IDIOM_MAX_DURATION_MS, nextDurationMs));
+  renderIdiom();
+}
+
+function formatIdiomDuration(durationMs) {
+  const totalSeconds = Math.ceil(durationMs / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = String(totalSeconds % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
 }
 
 function prepareIdiomMatch() {
@@ -1307,10 +1354,7 @@ function tickIdiomTimer() {
 
   const elapsed = performance.now() - idiomState.startedAt;
   const remainingMs = Math.max(0, idiomState.durationMs - elapsed);
-  const remainingSeconds = Math.ceil(remainingMs / 1000);
-  const minutes = Math.floor(remainingSeconds / 60);
-  const seconds = String(remainingSeconds % 60).padStart(2, "0");
-  idiomCountEl.textContent = `${idiomState.currentRound}라운드 · ${minutes}:${seconds} · 통과 ${idiomState.passCount} · 스킵 ${idiomState.skipCount}`;
+  idiomCountEl.textContent = `${idiomState.currentRound}라운드 · ${formatIdiomDuration(remainingMs)} · 통과 ${idiomState.passCount} · 스킵 ${idiomState.skipCount}`;
 
   if (remainingMs <= 0) {
     finishIdiomRound();
@@ -1368,6 +1412,10 @@ function getIdiomWinnerPopupText() {
 
 function renderIdiom() {
   const nextButton = document.querySelector("#nextIdiom");
+  const durationText = formatIdiomDuration(idiomState.durationMs);
+  idiomDurationEl.textContent = durationText;
+  decreaseIdiomTimeEl.disabled = idiomState.running || idiomState.durationMs <= IDIOM_MIN_DURATION_MS;
+  increaseIdiomTimeEl.disabled = idiomState.running || idiomState.durationMs >= IDIOM_MAX_DURATION_MS;
   idiomMeaningListEl.innerHTML = "";
   idiomMeaningListEl.classList.add("hidden");
 
@@ -1383,17 +1431,17 @@ function renderIdiom() {
 
   if (!idiomState.current) {
     nextButton.textContent = `${idiomState.currentRound}라운드 시작`;
-    idiomCountEl.textContent = `3:00 · ${idiomState.currentRound}라운드 대기 중`;
+    idiomCountEl.textContent = `${durationText} · ${idiomState.currentRound}라운드 대기 중`;
     idiomWordEl.textContent = "準備";
-    idiomMeaningEl.textContent = "뜻은 3분이 끝난 뒤에만 공개됩니다.";
+    idiomMeaningEl.textContent = "뜻은 라운드가 끝난 뒤에만 공개됩니다.";
     setMessage(idiomResultBoxEl, "제시어", `${idiomState.currentRound}라운드 시작을 눌러 라운드를 시작하세요.`);
     return;
   }
 
   nextButton.textContent = "다음 문제";
-  idiomCountEl.textContent = `3:00 · ${idiomState.currentRound}라운드`;
+  idiomCountEl.textContent = `${durationText} · ${idiomState.currentRound}라운드`;
   idiomWordEl.textContent = idiomState.current.word;
-  idiomMeaningEl.textContent = "뜻은 3분이 끝난 뒤에만 공개됩니다.";
+  idiomMeaningEl.textContent = "뜻은 라운드가 끝난 뒤에만 공개됩니다.";
 }
 
 function renderIdiomMeanings() {
